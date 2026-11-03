@@ -52,7 +52,7 @@ pkgs.buildEnv {
     dotprompt-cli
     mdq
     opencode
-    oterm
+    # oterm   # disabled: nixpkgs fastmcp-slim 3.4.7 incompatible with mcp 2.2.0 (McpError rename)
     claude-code
     skills
   ];
