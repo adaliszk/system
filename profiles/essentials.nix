@@ -54,5 +54,11 @@ pkgs.buildEnv {
     systemSwitch
     systemUpdate
     proto
+    git
+    git-lfs
+    gh
+    forgejo-cli
+    jq
+    yq-go
   ];
 }
