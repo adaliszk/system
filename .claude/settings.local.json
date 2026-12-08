@@ -1,0 +1,27 @@
+{
+    "permissions": {
+        "allow": [
+            "Bash(nix flake *)",
+            "PowerShell(wsl -e bash -lc \"cd /mnt/d/Projects/System/public && nix flake show github:Kyure-A/agent-skills-nix 2>&1 | grep -iE 'packages|homeManagerModules|lib|legacyPackages' | head -40\")",
+            "PowerShell(wsl -e bash -lc \"cd /mnt/d/Projects/System/public && nix eval --impure --expr 'let f = builtins.getFlake \\\\\"github:Kyure-A/agent-skills-nix\\\\\"; in builtins.attrNames f.lib' 2>&1 | head; echo '--- x86_64 lib ---'; nix eval --impure --expr 'let f = builtins.getFlake \\\\\"github:Kyure-A/agent-skills-nix\\\\\"; in builtins.attrNames \\(f.lib.\\\\\"x86_64-linux\\\\\" or {}\\)' 2>&1 | head\")",
+            "PowerShell(wsl -e bash -lc 'cd /mnt/d/Projects/System/public && src=$\\(nix eval --raw github:Kyure-A/agent-skills-nix#packages.x86_64-linux.default.src.outPath 2>/dev/null\\); echo \"SRC=$src\"; p=$\\(nix flake prefetch github:Kyure-A/agent-skills-nix --json 2>/dev/null | python3 -c \"import sys,json;print\\(json.load\\(sys.stdin\\)[\\\\\"storePath\\\\\"]\\)\"\\); echo \"FLAKE=$p\"; ls \"$p\"; echo \"--- nix dir ---\"; ls \"$p\"/nix 2>/dev/null; ls \"$p\"/lib 2>/dev/null')",
+            "PowerShell(wsl -e bash -lc 'S=/nix/store/cn507c6ws7m6qksxdizq5zidw446pnvz-source; echo \"===== lib/default.nix =====\"; cat \"$S/lib/default.nix\"; echo; echo \"===== examples/library-functions/snippet.nix =====\"; cat \"$S/examples/library-functions/snippet.nix\"')",
+            "PowerShell(wsl -e bash -lc 'S=/nix/store/cn507c6ws7m6qksxdizq5zidw446pnvz-source; echo \"===== modules/home-manager/agent-skills.nix =====\"; cat \"$S/modules/home-manager/agent-skills.nix\"')",
+            "PowerShell(wsl -e bash -lc 'S=/nix/store/cn507c6ws7m6qksxdizq5zidw446pnvz-source; echo \"===== modules/common.nix =====\"; cat \"$S/modules/common.nix\"')",
+            "PowerShell(wsl -e bash -lc 'S=/nix/store/cn507c6ws7m6qksxdizq5zidw446pnvz-source; echo \"===== flake.nix \\(outputs\\) =====\"; cat \"$S/flake.nix\"; echo; echo \"===== nix/bundle.nix =====\"; cat \"$S/nix/bundle.nix\"')",
+            "PowerShell(wsl -e bash -lc 'S=/nix/store/cn507c6ws7m6qksxdizq5zidw446pnvz-source; cat \"$S/lib/bundle.nix\"')",
+            "PowerShell(wsl -e bash -lc 'S=/nix/store/cn507c6ws7m6qksxdizq5zidw446pnvz-source; echo \"===== lib/sources.nix =====\"; cat \"$S/lib/sources.nix\"; echo \"===== lib/selection.nix =====\"; cat \"$S/lib/selection.nix\"')",
+            "PowerShell(wsl -e bash -lc 'S=/nix/store/cn507c6ws7m6qksxdizq5zidw446pnvz-source; cat \"$S/lib/source-config.nix\"')",
+            "PowerShell(wsl -e bash -lc 'cd /mnt/d/Projects/System/public && nix build \".#agentdev\" --no-link --print-out-paths 2>&1 | tail -30')",
+            "PowerShell(wsl -e bash -lc 'A=/nix/store/wysymgany280vrywbgr8s2nnli5a453z-agentdev; echo \"=== share/agent-skills/skills ===\"; ls -l \"$A/share/agent-skills/skills/\"; echo \"=== sample SKILL.md ===\"; head -5 \"$A/share/agent-skills/skills/swe-task/SKILL.md\"')",
+            "Read(//mnt/d/Projects/System/**)",
+            "Bash(nix build *)",
+            "Bash(xxd)",
+            "WebFetch(domain:github.com)",
+            "WebSearch",
+            "Bash(command -v nix nix-prefetch-url nurl wsl)",
+            "Bash(echo \"exit:$?\")",
+            "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); n=d['locks']['nodes']; print\\(json.dumps\\(n.get\\('agentSkills',{}\\).get\\('locked',{}\\),indent=2\\)\\)\")"
+        ]
+    }
+}

@@ -10,5 +10,6 @@ pkgs.buildEnv {
     ripgrep
     fd
     yazi
+    glow
   ];
 }
