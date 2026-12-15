@@ -4,7 +4,7 @@ anchor_to_edges = true
 
 start = [
     { type = "workspaces", all_monitors = true },
-    { type = "focused", show_icon = true, show_title = true, truncate = { mode = "end", length = 60 } },
+    { type = "focused", show_icon = true, show_title = true, truncate = { mode = "end", length = 60 }, justify = "center" },
 ]
 
 center = [
@@ -14,7 +14,7 @@ center = [
 end = [
     { type = "battery", show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'" },
     { type = "volume", format = "{icon} {percentage}%", on_click_left = "foot -e wiremix", disable_popup = true },
-    { type = "network_manager", on_click_left = "foot -e nmtui" },
+    { type = "network_manager", on_click_left = "foot -e nmtui", profiles = { wired_disconnected = { when = { type = "wired", state = "disconnected" }, icon = "" }, wired_acquiring = { when = { type = "wired", state = "acquiring" }, icon = "" }, wired_connected = { when = { type = "wired", state = "connected" }, icon = "" }, wifi_disconnected = { when = { type = "wifi", state = "disconnected" }, icon = "" }, wifi_acquiring = { when = { type = "wifi", state = "acquiring" }, icon = "" }, wifi_connected = { when = { type = "wifi", state = "connected" }, icon = "" }, cellular_disconnected = { when = { type = "cellular", state = "disconnected" }, icon = "" }, cellular_acquiring = { when = { type = "cellular", state = "acquiring" }, icon = "" }, cellular_connected = { when = { type = "cellular", state = "connected" }, icon = "" }, vpn_disconnected = { when = { type = "vpn", state = "disconnected" }, icon = "" }, vpn_acquiring = { when = { type = "vpn", state = "acquiring" }, icon = "" }, vpn_connected = { when = { type = "vpn", state = "connected" }, icon = "" }, unknown = { when = { type = "unknown" }, icon = "" } } },
     { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = " Off", format.enabled = " On", format.connected = " {device_alias}" },
     { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = [
         " {cpu_percent: <3.2}%",

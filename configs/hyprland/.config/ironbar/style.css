@@ -11,13 +11,18 @@
     border: none;
 }
 
-.clock, .sys-info, .battery {
-    font-family: monospace;
-}
-
 #bar {
     margin: 10px 10px 0 10px;
     color: #ddd;
+}
+
+button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    min-height: 0;
+    min-width: 0;
 }
 
 #bar #center {
@@ -48,8 +53,6 @@
 
 .clock   { color: #cdd6f4; }
 
-/* Each #end module is its own floating pill rather than one shared panel. */
-.sys-info,
 .volume,
 .network_manager,
 .bluetooth,
@@ -61,7 +64,13 @@
     margin-right: 6px;
 }
 
-.sys-info { color: #94e2d5; }
+.sys-info .item {
+    background-color: rgba(30, 30, 46, 0.85);
+    border-radius: 6px;
+    padding: 0 8px;
+    margin-right: 6px;
+    color: #94e2d5;
+}
 
 .volume  { color: #f9e2af; }
 
