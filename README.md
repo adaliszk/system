@@ -38,6 +38,7 @@ Systems:
 - `adaliszk#root`: empty configuration that only configures Nix itself
 - `adaliszk#minimal`: minimum services and packages for protection and utilities
 - `adaliszk#hyprland`: core system-level engine for using Hyprland desktop environment
+- `adaliszk#niri`: core system-level engine for using niri desktop environment
 
 ## System Packages with GUI
 
@@ -45,15 +46,15 @@ While it would be nice to have everything under Nix, there are some system-level
 is way more struggle than it needs to be. For these, it is better to install a few packages locally:
 
 ```bash
-pacman -Syu greetd hyprland
+pacman -Syu greetd hyprland # or niri
 
 # Audio Systems
 pacman -Syu pipewire pipewire-pulse pipewire-audio wireplumber
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 
 # Screen Sharing
-pacman -Syu xdg-desktop-portal xdg-desktop-portal-hyprland rtkit
-systemctl --user enable --now xdg-desktop-portal xdg-desktop-portal-hyprland
+pacman -Syu xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr rtkit
+systemctl --user enable --now xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr
 ```
 
 ## Customization
@@ -69,10 +70,11 @@ Profiles:
 
 - `adaliszk#essentials`: core tools and services that are used everywhere (default)
 - `adaliszk#hyprland`: customized Hyprland using Nix and Stow
+- `adaliszk#niri`: customized Niri using Nix and Stow
 - `adaliszk#terminal`: terminal-based "desktop" environment using Nix and Stow
 - `adaliszk#browser`: web browser with its plugins and themes pre-installed
 - `adaliszk#messaging`: various messaging apps for keeping connections up
-- `adaliszk#kubeadmin`: tools for managing kubernetes clusters
+- `adaliszk#kubeadmin`: tools for managing Kubernetes clusters
 - `adaliszk#webdev`: web-based development editors, plugins, and tools
 - `adaliszk#phpdev`: php-based development editors, plugins, and tools
 - `adaliszk#minecraft`: modded Minecraft gaming and mod development tools
