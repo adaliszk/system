@@ -17,5 +17,7 @@ pkgs.buildEnv {
     grim
     ironbar
     foot
+    wiremix
+    bluetui
   ];
 }

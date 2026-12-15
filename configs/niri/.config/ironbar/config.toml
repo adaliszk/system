@@ -13,9 +13,9 @@ center = [
 
 end = [
     { type = "battery", show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'" },
-    { type = "volume", format = "{icon} {percentage}%" },
-    { type = "network_manager" },
-    { type = "bluetooth" },
+    { type = "volume", format = "{icon} {percentage}%", on_click_left = "foot -e wiremix", disable_popup = true },
+    { type = "network_manager", on_click_left = "foot -e nmtui" },
+    { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true },
     { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = [
         "{cpu_percent: <3.2}%",
         "{cpu_frequency}GHz",

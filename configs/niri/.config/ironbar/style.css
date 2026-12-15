@@ -20,11 +20,10 @@
     color: #ddd;
 }
 
-#bar #start,
 #bar #center,
 #bar #end {
     background-color: rgba(30, 30, 46, 0.85);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 0 8px;
 }
 
@@ -58,14 +57,14 @@
 
 .tray    { padding: 0 8px; }
 
-#popup, .popup, .popup-volume, .popup-bluetooth {
+#popup, .popup {
     background-color: rgba(30, 30, 46, 0.95);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 8px;
     color: #cdd6f4;
 }
 
-.popup *, .popup-volume *, .popup-bluetooth * {
+.popup * {
     color: #cdd6f4;
 }
 

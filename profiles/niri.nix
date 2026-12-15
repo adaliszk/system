@@ -12,5 +12,7 @@ pkgs.buildEnv {
     hyprlock
     ironbar
     foot
+    wiremix
+    bluetui
   ];
 }

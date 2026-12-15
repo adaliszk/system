@@ -5,5 +5,6 @@ export XDG_DATA_DIRS="$HOME/.nix-profile/share:$XDG_DATA_DIRS"
 # JetBrains Toolbox
 export PATH="$PATH:$HOME/.local/share/JetBrains/Toolbox/scripts"
 
-# Force Wayland for QT applications
-export QT_QPA_PLATFORM=wayland
+# Prefer Wayland for QT applications, falling back to XCB for apps that
+# don't support the native Wayland platform plugin (e.g. DaVinci Resolve).
+export QT_QPA_PLATFORM="wayland;xcb"
