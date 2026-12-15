@@ -8,18 +8,18 @@ start = [
 ]
 
 center = [
-    { type = "clock", format = " %y.%m.%d  %H:%M" },
+    { type = "clock", format = " %y.%m.%d  %H:%M" },
 ]
 
 end = [
     { type = "battery", show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'" },
     { type = "volume", format = "{icon} {percentage}%", on_click_left = "foot -e wiremix", disable_popup = true },
     { type = "network_manager", on_click_left = "foot -e nmtui" },
-    { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true },
+    { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = " Off", format.enabled = " On", format.connected = " {device_alias}" },
     { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = [
-        "{cpu_percent: <3.2}%",
-        "{cpu_frequency}GHz",
-        "{memory_used: <3.2}GB",
+        " {cpu_percent: <3.2}%",
+        " {cpu_frequency}GHz",
+        " {memory_used: <3.2}GB",
         # "{net_up: <3.2}Mbps",
         # "{net_down: <3.2}Mbps",
     ] },

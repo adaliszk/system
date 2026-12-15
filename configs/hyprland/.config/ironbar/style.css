@@ -20,15 +20,14 @@
     color: #ddd;
 }
 
-#bar #center,
-#bar #end {
+#bar #center {
     background-color: rgba(30, 30, 46, 0.85);
     border-radius: 6px;
     padding: 0 8px;
 }
 
 .workspaces .item {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(30, 30, 46, 0.85);
     color: #6c7086;
     padding: 0 8px;
     border-radius: 4px;
@@ -40,22 +39,38 @@
     background-color: rgba(176, 210, 54, 0.15);
 }
 
-.focused { }
+.focused .label {
+    background-color: rgba(30, 30, 46, 0.85);
+    border-radius: 6px;
+    padding: 0 8px;
+    color: #ddd;
+}
 
 .clock   { color: #cdd6f4; }
 
-.sys-info { color: #94e2d5; padding: 0 8px; }
+/* Each #end module is its own floating pill rather than one shared panel. */
+.sys-info,
+.volume,
+.network_manager,
+.bluetooth,
+.battery,
+.tray {
+    background-color: rgba(30, 30, 46, 0.85);
+    border-radius: 6px;
+    padding: 0 8px;
+    margin-right: 6px;
+}
 
-.volume  { color: #f9e2af; padding: 0 8px; }
+.sys-info { color: #94e2d5; }
 
-.network_manager { color: #89b4fa; padding: 0 8px; }
+.volume  { color: #f9e2af; }
 
-.bluetooth { color: #89b4fa; padding: 0 8px; }
+.network_manager { color: #89b4fa; }
 
-.battery { color: #a6e3a1; padding: 0 8px; }
+.bluetooth { color: #89b4fa; }
+
+.battery { color: #a6e3a1; }
 .battery image { -gtk-icon-size: 16px; }
-
-.tray    { padding: 0 8px; }
 
 #popup, .popup {
     background-color: rgba(30, 30, 46, 0.95);
