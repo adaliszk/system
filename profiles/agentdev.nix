@@ -1,9 +1,16 @@
-{ pkgs, skills, ... }:
+{
+  pkgs,
+  skills,
+  agentTools,
+  system,
+  ...
+}:
 
 let
   ollama-system = if builtins.pathExists "/dev/kfd" then pkgs.ollama-rocm else pkgs.ollama-cpu;
   llama-turboquant-system =
     if builtins.pathExists "/dev/kfd" then pkgs.llama-turboquant-rocm else pkgs.llama-turboquant-cpu;
+  agents = agentTools.packages.${system};
   agents-update = pkgs.writeShellApplication {
     name = "agents-update";
     runtimeInputs = with pkgs; [
@@ -45,15 +52,15 @@ let
 in
 pkgs.buildEnv {
   name = "agentdev";
-  paths = with pkgs; [
+  paths = [
+    pkgs.dotprompt-cli
+    pkgs.mdq
     ollama-system
     llama-turboquant-system
     agents-update
-    dotprompt-cli
-    mdq
-    opencode
-    # oterm   # disabled: nixpkgs fastmcp-slim 3.4.7 incompatible with mcp 2.2.0 (McpError rename)
-    claude-code
+    agents.opencode
+    agents.antigravity-cli
+    agents.claude-code
     skills
   ];
 }
