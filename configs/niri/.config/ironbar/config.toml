@@ -8,11 +8,14 @@ start = [
 ]
 
 center = [
-    # Nothing
+    { type = "clock", format = " %y.%m.%d  %H:%M" },
 ]
 
 end = [
     { type = "battery", show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'" },
+    { type = "volume", format = "{icon} {percentage}%" },
+    { type = "network_manager" },
+    { type = "bluetooth" },
     { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = [
         "{cpu_percent: <3.2}%",
         "{cpu_frequency}GHz",
@@ -21,5 +24,4 @@ end = [
         # "{net_down: <3.2}Mbps",
     ] },
     { type = "tray" },
-    { type = "clock", format = "%y.%m.%d %H:%M" },
 ]

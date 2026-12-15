@@ -1,5 +1,9 @@
 * {
-    font-family: sans-serif;
+    /* "CommitMono Nerd Font" is a fallback for icon glyphs: no generic
+       sans-serif/monospace font ships Nerd Font icons, so whichever font
+       `sans-serif` resolves to on the system needs an explicit icon-capable
+       font behind it or icons silently disappear. */
+    font-family: sans-serif, "CommitMono Nerd Font";
     font-size: 13px;
 
     box-shadow: none;
@@ -13,10 +17,15 @@
 
 #bar {
     margin: 10px 10px 0 10px;
-    padding: 0 8px;
+    color: #ddd;
+}
+
+#bar #start,
+#bar #center,
+#bar #end {
     background-color: rgba(30, 30, 46, 0.85);
     border-radius: 12px;
-    color: #ddd;
+    padding: 0 8px;
 }
 
 .workspaces .item {
@@ -40,14 +49,27 @@
 
 .volume  { color: #f9e2af; padding: 0 8px; }
 
+.network_manager { color: #89b4fa; padding: 0 8px; }
+
+.bluetooth { color: #89b4fa; padding: 0 8px; }
+
 .battery { color: #a6e3a1; padding: 0 8px; }
 .battery image { -gtk-icon-size: 16px; }
 
 .tray    { padding: 0 8px; }
 
-#popup, .popup {
+#popup, .popup, .popup-volume, .popup-bluetooth {
     background-color: rgba(30, 30, 46, 0.95);
     border-radius: 12px;
     padding: 8px;
+    color: #cdd6f4;
+}
+
+.popup *, .popup-volume *, .popup-bluetooth * {
+    color: #cdd6f4;
+}
+
+calendar, calendar * {
+    background-color: transparent;
     color: #cdd6f4;
 }

@@ -57,10 +57,6 @@ input {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
-//
-// Unlike Hyprland's wildcard `monitor = ,preferred,auto,auto`, niri has no
-// catch-all output block: any output you don't configure here is placed
-// automatically. Only add a block for an output you want to pin down.
 /-output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
@@ -96,9 +92,7 @@ input {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
-    // Set gaps around windows in logical pixels. Unlike Hyprland's separate
-    // gaps_in/gaps_out, niri only has one value for both; this splits the
-    // difference between the Hyprland config's gaps_in=4 and gaps_out=12.
+    // Set gaps around windows in logical pixels.
     gaps 8
 
     // When to center a column when changing focus, options are:
@@ -193,9 +187,6 @@ layout {
     }
 
     // You can enable drop shadows for windows.
-    // Values approximate the Hyprland config's decoration.shadow (range=4,
-    // color=0xee1a1a1a). Hyprland's background blur has no niri equivalent,
-    // so that part of the Hyprland look doesn't carry over.
     shadow {
         on
 
@@ -249,8 +240,6 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// `uwsm app --` scopes each autostart into its own systemd unit, matching
-// how the Hyprland session wires up hyprland.lua's `hl.on("hyprland.start")`.
 spawn-sh-at-startup "systemctl --user start xdg-desktop-portal xdg-desktop-portal-wlr"
 spawn-sh-at-startup "uwsm app -- ironbar"
 spawn-sh-at-startup "uwsm app -- wpaperd"
@@ -326,8 +315,7 @@ window-rule {
     // block-out-from "screencast" kind="hide"
 }
 
-// Rounded corners for all windows, matching the Hyprland config's subtle
-// decoration.rounding=2.
+// Rounded corners for all windows.
 window-rule {
     geometry-corner-radius 2
     clip-to-geometry true
@@ -385,17 +373,11 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // Some laptops have a key for toggling the touchpad.
-    // `toggle-touchpad` isn't implemented yet in the pinned nixpkgs niri
-    // (26.04); re-enable once that lands.
     // XF86TouchpadToggle repeat=false { toggle-touchpad; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
-    //
-    // Binding a bare modifier key (press it, release it, nothing in between)
-    // isn't supported by the pinned nixpkgs niri's KDL parser yet, so this
-    // uses an explicit key combo instead of upstream's "tap Mod" release bind.
     Mod+Space { toggle-overview; }
 
     // You can also bind both press and release actions like so.
@@ -408,7 +390,6 @@ binds {
     // }
 
     // Next, we've got our standard set of binds to close, focus, and move windows.
-    // Moved off Mod+Q, which now opens the terminal above.
     Mod+T repeat=false { close-window; }
     Alt+F4 repeat=false { close-window; }
 
@@ -480,8 +461,6 @@ binds {
     // ...
 
     // Move a column to a new workspace inserted right below or above the current one.
-    // `move-column-to-new-workspace-{below,above}` isn't implemented yet in
-    // the pinned nixpkgs niri (26.04); re-enable once that lands.
     // Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
     // Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
     // Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
