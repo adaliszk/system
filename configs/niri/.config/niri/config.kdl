@@ -181,18 +181,15 @@ layout {
     }
 
     // You can also add a border. It's similar to the focus ring, but always visible.
-    // Colors match the Hyprland config's active-border gradient (33ccffee ->
-    // 00ff99ee at 45deg) and inactive-border (595959aa).
     border {
         on
 
         width 2
+        active-color "#B0D236"
         inactive-color "#595959aa"
 
         // Color of the border around windows that request your attention.
         urgent-color "#9b0000"
-
-        active-gradient from="#33ccffee" to="#00ff99ee" angle=45
     }
 
     // You can enable drop shadows for windows.
@@ -354,7 +351,8 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    // Mod+Q opens the terminal to match the Hyprland config's Mod+Q bind.
+    Mod+Q hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     Mod+D hotkey-overlay-title="Run an Application: kickoff" { spawn "kickoff"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
 
@@ -410,7 +408,8 @@ binds {
     // }
 
     // Next, we've got our standard set of binds to close, focus, and move windows.
-    Mod+Q repeat=false { close-window; }
+    // Moved off Mod+Q, which now opens the terminal above.
+    Mod+T repeat=false { close-window; }
     Alt+F4 repeat=false { close-window; }
 
     // Window columns are an important "building block" in niri,

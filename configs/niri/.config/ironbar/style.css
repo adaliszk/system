@@ -1,0 +1,53 @@
+* {
+    font-family: sans-serif;
+    font-size: 13px;
+
+    box-shadow: none;
+    background: none;
+    border: none;
+}
+
+.clock, .sys-info, .battery {
+    font-family: monospace;
+}
+
+#bar {
+    margin: 10px 10px 0 10px;
+    padding: 0 8px;
+    background-color: rgba(30, 30, 46, 0.85);
+    border-radius: 12px;
+    color: #ddd;
+}
+
+.workspaces .item {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #6c7086;
+    padding: 0 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+}
+
+.workspaces .item.focused {
+    color: #B0D236;
+    background-color: rgba(176, 210, 54, 0.15);
+}
+
+.focused { }
+
+.clock   { color: #cdd6f4; }
+
+.sys-info { color: #94e2d5; padding: 0 8px; }
+
+.volume  { color: #f9e2af; padding: 0 8px; }
+
+.battery { color: #a6e3a1; padding: 0 8px; }
+.battery image { -gtk-icon-size: 16px; }
+
+.tray    { padding: 0 8px; }
+
+#popup, .popup {
+    background-color: rgba(30, 30, 46, 0.95);
+    border-radius: 12px;
+    padding: 8px;
+    color: #cdd6f4;
+}

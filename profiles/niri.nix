@@ -11,6 +11,6 @@ pkgs.buildEnv {
     sunsetr
     hyprlock
     ironbar
-    alacritty
+    foot
   ];
 }
