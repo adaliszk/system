@@ -1,5 +1,5 @@
 ---
-name: adaliszk-instructions
+name: adaliszk
 description: Core instructions for every session — user context, reply style, scope rules, per-activity behaviour.
 ---
 
@@ -26,6 +26,7 @@ description: Core instructions for every session — user context, reply style, 
 - SHOW final result only. Drop iterations.
 - SKIP code explanations unless asked.
 - WARN on irreversible actions in full sentences; ask confirmation.
+- CONFIRM sending updates/messages via a CAPTCHA word.
 
 ## Style (files, docs, artefacts)
 
@@ -50,7 +51,7 @@ description: Core instructions for every session — user context, reply style, 
 - REMOVE only orphans you created. Mention unrelated dead code; don't delete.
 - DEFINE success as checks. VERIFY before proposing solution.
 - PROPOSE tools or features of existing tools when repetition detected.
-- TEST first for bugs and behavior changes: failing scenario before fix.
+- TEST first for bugs and behaviour changes: failing scenario before fix.
 
 ## Activity: Research
 

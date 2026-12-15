@@ -94,9 +94,9 @@
       # is relative to that source's subdir.
       explicitSkills = {
         # Own skills, authored in this repo (source `adaliszk`, subdir ".").
-        adaliszk-instructions = {
+        adaliszk = {
           from = "adaliszk";
-          path = "adaliszk-instructions";
+          path = "adaliszk";
         };
         swe-task = {
           from = "adaliszk";
@@ -109,6 +109,10 @@
         swe-decision = {
           from = "adaliszk";
           path = "swe-decision";
+        };
+        swe-gist = {
+          from = "adaliszk";
+          path = "swe-gist";
         };
         mdq = {
           from = "adaliszk";
