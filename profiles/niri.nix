@@ -5,14 +5,12 @@ pkgs.buildEnv {
   paths = with pkgs; [
     lan-mouse
     # niri
-    # fuzzel
+    kickoff
     wpaperd
     stasis
     sunsetr
     hyprlock
-    slurp
-    grim
     ironbar
-    foot
+    alacritty
   ];
 }
