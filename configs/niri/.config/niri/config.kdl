@@ -391,17 +391,18 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // Some laptops have a key for toggling the touchpad.
-    XF86TouchpadToggle repeat=false { toggle-touchpad; }
+    // `toggle-touchpad` isn't implemented yet in the pinned nixpkgs niri
+    // (26.04); re-enable once that lands.
+    // XF86TouchpadToggle repeat=false { toggle-touchpad; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
     //
-    // This is a release bind.
-    // Press and release Mod by itself to trigger it.
-    Mod {
-        release { toggle-overview; }
-    }
+    // Binding a bare modifier key (press it, release it, nothing in between)
+    // isn't supported by the pinned nixpkgs niri's KDL parser yet, so this
+    // uses an explicit key combo instead of upstream's "tap Mod" release bind.
+    Mod+Space { toggle-overview; }
 
     // You can also bind both press and release actions like so.
     // If the press action fires, the release action
@@ -484,10 +485,12 @@ binds {
     // ...
 
     // Move a column to a new workspace inserted right below or above the current one.
-    Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
-    Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
-    Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
-    Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
+    // `move-column-to-new-workspace-{below,above}` isn't implemented yet in
+    // the pinned nixpkgs niri (26.04); re-enable once that lands.
+    // Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
+    // Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
 
     // Move the whole workspace up or down in the workspace list.
     // Useful to put workspaces together to switch back and forth with one bind.
