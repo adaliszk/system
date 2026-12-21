@@ -9,7 +9,13 @@ pkgs.buildEnv {
     zoxide
     ripgrep
     fd
+    fzf
     yazi
     glow
+    ffmpegthumbnailer
+    poppler-utils
+    p7zip
+    unar
+    xdg-utils
   ];
 }

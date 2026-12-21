@@ -1,0 +1,9 @@
+[[mgr.prepend_keymap]]
+on = ["<C-s>"]
+run = "shell --block --confirm \"$SHELL\""
+desc = "Open shell here"
+
+[[mgr.prepend_keymap]]
+on = ["g", "c"]
+run = "cd ~/.system"
+desc = "Go to system config"

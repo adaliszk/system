@@ -17,6 +17,11 @@ let
     environment.systemPackages = with pkgs; [
       openssh
     ];
+    environment.etc."systemd/resolved.conf.d/dns.conf".text = ''
+      [Resolve]
+      DNS=1.1.1.1
+      FallbackDNS=8.8.8.8
+    '';
   };
 in
 {

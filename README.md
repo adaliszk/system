@@ -79,6 +79,7 @@ Profiles:
 - `adaliszk#phpdev`: php-based development editors, plugins, and tools
 - `adaliszk#minecraft`: modded Minecraft gaming and mod development tools
 - `adaliszk#creator`: content creation tools for YouTube and other socials
+- `adaliszk#photographer`: RAW photo processing and editing tools
 - `adaliszk#agentdev`: wrap LLM-based development with fine-tune controls
 - `adaliszk#neovim`: customized neovim using Nix and Stow
 
