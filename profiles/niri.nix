@@ -5,6 +5,7 @@ pkgs.buildEnv {
   paths = with pkgs; [
     lan-mouse
     # niri
+    mesa
     kickoff
     wpaperd
     stasis
@@ -14,5 +15,6 @@ pkgs.buildEnv {
     foot
     wiremix
     bluetui
+    wl-clipboard
   ];
 }

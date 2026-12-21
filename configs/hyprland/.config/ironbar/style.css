@@ -26,13 +26,13 @@ button {
 }
 
 #bar #center {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: rgba(20, 22, 27, 0.85);
     border-radius: 6px;
     padding: 0 8px;
 }
 
 .workspaces .item {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: rgba(20, 22, 27, 0.85);
     color: #6c7086;
     padding: 0 8px;
     border-radius: 4px;
@@ -45,7 +45,7 @@ button {
 }
 
 .focused .label {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: rgba(20, 22, 27, 0.85);
     border-radius: 6px;
     padding: 0 8px;
     color: #ddd;
@@ -58,14 +58,14 @@ button {
 .bluetooth,
 .battery,
 .tray {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: rgba(20, 22, 27, 0.85);
     border-radius: 6px;
     padding: 0 8px;
     margin-right: 6px;
 }
 
 .sys-info .item {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: rgba(20, 22, 27, 0.85);
     border-radius: 6px;
     padding: 0 8px;
     margin-right: 6px;
@@ -82,7 +82,7 @@ button {
 .battery image { -gtk-icon-size: 16px; }
 
 #popup, .popup {
-    background-color: rgba(30, 30, 46, 0.95);
+    background-color: rgba(20, 22, 27, 0.95);
     border-radius: 8px;
     padding: 8px;
     color: #cdd6f4;

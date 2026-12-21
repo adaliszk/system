@@ -93,7 +93,8 @@ input {
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 8
+    // Matches ironbar's #bar margin (10px) for consistent spacing.
+    gaps 10
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -142,7 +143,7 @@ layout {
         off
 
         // How many logical pixels the ring extends out from the windows.
-        width 4
+        width 2
 
         // Colors can be set in a variety of ways:
         // - CSS named colors: "red"
@@ -174,13 +175,13 @@ layout {
         // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
 
-    // You can also add a border. It's similar to the focus ring, but always visible.
+    // Always-visible 1px black border, same on focus/no-focus, just to
+    // separate windows from the background (focus itself is still conveyed
+    // by dimming non-focused windows, see the opacity window-rule below).
     border {
-        on
-
-        width 2
-        active-color "#e6e6e6"
-        inactive-color "#595959aa"
+        width 1
+        active-color "#000000"
+        inactive-color "#000000"
 
         // Color of the border around windows that request your attention.
         urgent-color "#9b0000"
@@ -242,7 +243,7 @@ layout {
 
 spawn-sh-at-startup "systemctl --user start xdg-desktop-portal xdg-desktop-portal-wlr"
 spawn-sh-at-startup "uwsm app -- ironbar"
-spawn-sh-at-startup "uwsm app -- wpaperd"
+spawn-sh-at-startup "__EGL_VENDOR_LIBRARY_DIRS=$HOME/.nix-profile/share/glvnd/egl_vendor.d uwsm app -- wpaperd"
 spawn-sh-at-startup "uwsm app -- stasis"
 spawn-sh-at-startup "uwsm app -- sunsetr"
 spawn-sh-at-startup "uwsm app -- lan-mouse daemon"
@@ -319,6 +320,12 @@ window-rule {
 window-rule {
     geometry-corner-radius 2
     clip-to-geometry true
+}
+
+// Dim non-focused windows instead of relying on the border color.
+window-rule {
+    match is-focused=false
+    opacity 0.65
 }
 
 binds {
@@ -633,6 +640,7 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    Mod+Shift+S { screenshot; }
 
     // When starting a window screencast, you can pick a special
     // "niri Dynamic Cast Target" stream. Then, use the following binds

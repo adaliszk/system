@@ -9,6 +9,7 @@ start = [
 
 center = [
     { type = "clock", format = " %y.%m.%d  %H:%M" },
+    { type = "tray" },
 ]
 
 end = [
@@ -23,5 +24,4 @@ end = [
         # "{net_up: <3.2}Mbps",
         # "{net_down: <3.2}Mbps",
     ] },
-    { type = "tray" },
 ]

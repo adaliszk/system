@@ -1,27 +1,25 @@
 position = "top"
-height = 32
+height = 36
 anchor_to_edges = true
 
 start = [
     { type = "workspaces", all_monitors = true },
-    { type = "focused", show_icon = true, show_title = true, truncate = { mode = "end", length = 60 }, justify = "center" },
+    { type = "focused", show_icon = false, show_title = true, truncate = { mode = "end", max_length = 60 }, justify = "left" },
 ]
 
 center = [
+    { type = "label", class = "battery", label = "{{poll:30000:for d in /sys/class/power_supply/BAT*/; do [ -d $d ] || continue; cap=$(cat ${d}capacity 2>/dev/null); st=$(cat ${d}status 2>/dev/null); icon=\"\"; [ $cap -ge 15 ] && icon=\"\"; [ $cap -ge 30 ] && icon=\"\"; [ $cap -ge 55 ] && icon=\"\"; [ $cap -ge 80 ] && icon=\"\"; [ \"$st\" = Charging ] && icon=\"\"; printf '%s %s%%' $icon $cap; exit; done}}" },
     { type = "clock", format = " %y.%m.%d  %H:%M" },
+    { type = "tray" },
 ]
 
 end = [
-    { type = "battery", show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'" },
-    { type = "volume", format = "{icon} {percentage}%", on_click_left = "foot -e wiremix", disable_popup = true },
-    { type = "network_manager", on_click_left = "foot -e nmtui", profiles = { wired_disconnected = { when = { type = "wired", state = "disconnected" }, icon = "" }, wired_acquiring = { when = { type = "wired", state = "acquiring" }, icon = "" }, wired_connected = { when = { type = "wired", state = "connected" }, icon = "" }, wifi_disconnected = { when = { type = "wifi", state = "disconnected" }, icon = "" }, wifi_acquiring = { when = { type = "wifi", state = "acquiring" }, icon = "" }, wifi_connected = { when = { type = "wifi", state = "connected" }, icon = "" }, cellular_disconnected = { when = { type = "cellular", state = "disconnected" }, icon = "" }, cellular_acquiring = { when = { type = "cellular", state = "acquiring" }, icon = "" }, cellular_connected = { when = { type = "cellular", state = "connected" }, icon = "" }, vpn_disconnected = { when = { type = "vpn", state = "disconnected" }, icon = "" }, vpn_acquiring = { when = { type = "vpn", state = "acquiring" }, icon = "" }, vpn_connected = { when = { type = "vpn", state = "connected" }, icon = "" }, unknown = { when = { type = "unknown" }, icon = "" } } },
-    { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = " Off", format.enabled = " On", format.connected = " {device_alias}" },
+    { type = "volume", show_sinks = false, class = "mic", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true },
+    { type = "volume", show_sources = false, class = "speaker", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true },
+    { type = "label", class = "network", label = "{{poll:10000:for i in /sys/class/net/*/; do n=$(basename $i); [ $n = lo ] && continue; s=$(cat $i/operstate 2>/dev/null); [ $s = up ] || continue; if [ -d $i/wireless ]; then printf '%s' ''; else printf '%s' ''; fi; exit; done; printf '%s' ''}}", on_click_left = "foot -e iwctl" },
+    { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = "", format.enabled = "", format.connected = " {device_alias}" },
     { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = [
-        " {cpu_percent: <3.2}%",
         " {cpu_frequency}GHz",
         " {memory_used: <3.2}GB",
-        # "{net_up: <3.2}Mbps",
-        # "{net_down: <3.2}Mbps",
     ] },
-    { type = "tray" },
 ]

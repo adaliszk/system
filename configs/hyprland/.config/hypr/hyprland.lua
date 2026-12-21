@@ -141,10 +141,12 @@ hl.config({
   general = {
     gaps_in = 4,
     gaps_out = 12,
-    border_size = 2,
+    -- Disabled: focus is now conveyed by dimming non-focused windows
+    -- (inactive_opacity below), so a same-color border added nothing.
+    border_size = 0,
 
     col = {
-      active_border = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
+      active_border = "rgba(595959aa)",
       inactive_border = "rgba(595959aa)",
     },
 
@@ -163,7 +165,7 @@ hl.config({
 
     -- Change transparency of focused and unfocused windows
     active_opacity = 1.0,
-    inactive_opacity = 1.0,
+    inactive_opacity = 0.65,
 
     shadow = {
       enabled = true,

@@ -1,19 +1,24 @@
+/*
+ * IDs and classes ironbar exposes here (per config.toml):
+ *   #bar                     - the bar window itself
+ *   .workspaces, .focused    - widget type classes (start)
+ *   .label, .battery         - label widget + its custom class (center)
+ *   .clock                   - clock widget (center)
+ *   .volume, .mic, .speaker  - volume widgets + custom classes (end)
+ *   .network                 - label widget custom class (end)
+ *   .bluetooth               - bluetooth widget (end)
+ *   .sys_info, .sysinfo .item - sys_info widget + its per-item class (end)
+ *   .tray                    - tray widget (end)
+ *   .widget                  - generic class on every widget container
+ */
+
 * {
-    /* "CommitMono Nerd Font" is a fallback for icon glyphs: no generic
-       sans-serif/monospace font ships Nerd Font icons, so whichever font
-       `sans-serif` resolves to on the system needs an explicit icon-capable
-       font behind it or icons silently disappear. */
-    font-family: sans-serif, "CommitMono Nerd Font";
-    font-size: 13px;
+    font-family: sans, "CommitMono Nerd Font";
+    font-size: 14px;
 
     box-shadow: none;
     background: none;
     border: none;
-}
-
-#bar {
-    margin: 10px 10px 0 10px;
-    color: #ddd;
 }
 
 button {
@@ -25,74 +30,68 @@ button {
     min-width: 0;
 }
 
-#bar #center {
-    background-color: rgba(30, 30, 46, 0.85);
-    border-radius: 6px;
-    padding: 0 8px;
-}
-
-.workspaces .item {
-    background-color: rgba(30, 30, 46, 0.85);
-    color: #6c7086;
-    padding: 0 8px;
+#bar {
+    margin: 10px 10px 0 10px;
+    background-color: rgba(20, 22, 27, 0.85);
+    border: 1px solid #000;
     border-radius: 4px;
+}
+
+#bar,
+#bar *,
+#bar:backdrop,
+#bar *:backdrop {
+    color: #fff;
+    opacity: 1;
+}
+
+#bar > * {
+    padding: 3px 6px;
+}
+
+#bar > * > * {
+    min-height: 32px;
+    min-width: 32px;
+    padding: 5px;
+}
+
+.workspaces > * {
+    min-width: 32px;
     margin-right: 4px;
+
+    background-color: rgba(89, 89, 89, 0.15);
 }
 
-.workspaces .item.focused {
-    color: #B0D236;
-    background-color: rgba(176, 210, 54, 0.15);
+.workspaces .focused {
+    border: 1px solid rgba(89, 89, 89, 0.6);
 }
 
-.focused .label {
-    background-color: rgba(30, 30, 46, 0.85);
-    border-radius: 6px;
-    padding: 0 8px;
-    color: #ddd;
+.workspaces > *:last-child {
+    margin-right: 0;
 }
 
-.clock   { color: #cdd6f4; }
-
-.volume,
-.network_manager,
-.bluetooth,
-.battery,
-.tray {
-    background-color: rgba(30, 30, 46, 0.85);
-    border-radius: 6px;
-    padding: 0 8px;
-    margin-right: 6px;
+.battery {
+    margin: 0 12px;
 }
 
-.sys-info .item {
-    background-color: rgba(30, 30, 46, 0.85);
-    border-radius: 6px;
-    padding: 0 8px;
-    margin-right: 6px;
-    color: #94e2d5;
+.clock {
+    margin-right: 12px;
 }
 
-.volume  { color: #f9e2af; }
-
-.network_manager { color: #89b4fa; }
-
-.bluetooth { color: #89b4fa; }
-
-.battery { color: #a6e3a1; }
-.battery image { -gtk-icon-size: 16px; }
-
-#popup, .popup {
-    background-color: rgba(30, 30, 46, 0.95);
-    border-radius: 8px;
-    padding: 8px;
-    color: #cdd6f4;
+.mic {
+    padding-left: 12px;
 }
 
-.popup * {
-    color: #cdd6f4;
+.speaker {
+    font-size: 18px;
 }
 
-calendar, calendar * {
-    background-color: transparent;
-    color: #cdd6f4;
+.network {
+    
 }
+
+.sysinfo .item {
+    margin-right: 12px;
+}
+
+
