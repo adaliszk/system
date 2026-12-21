@@ -18,6 +18,14 @@ let
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/matte-black-spring-green/latest.xpi";
           installation_mode = "force_installed";
         };
+        "{c01b4916-eb9f-403d-9931-9d7cb152c729}" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/matte-black-blue/latest.xpi";
+          installation_mode = "force_installed";
+        };
+        "{f2b832a9-f0f5-4532-934c-74b25eb23fb9}" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/matte-black-v1/latest.xpi";
+          installation_mode = "force_installed";
+        };
         "passff@invicem.pro" = {
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/passff/latest.xpi";
           installation_mode = "force_installed";
@@ -32,6 +40,10 @@ let
       defaultPref("sidebar.verticalTabs", true);
       defaultPref("sidebar.visibility", "expand-on-hover");
       defaultPref("sidebar.main.tools", "bookmarks");
+      defaultPref("browser.download.alwaysOpenPanel", true);
+      defaultPref("layers.acceleration.force-enabled", true);
+      defaultPref("gfx.webrender.all", true);
+      defaultPref("gfx.canvas.accelerated.force-enabled", true);
     '';
   };
 in
