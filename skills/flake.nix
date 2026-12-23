@@ -187,14 +187,24 @@
           };
         in
         {
-          # `bundle` lays skills out as <skill-id>/SKILL.md at its root. Nest it
-          # under share/agent-skills/skills so it can be merged into a buildEnv
-          # (e.g. the agentdev profile) without scattering skill dirs across the
-          # profile root. Point an agent at it with, for example:
+          # `bundle` lays skills out as <skill-id>/SKILL.md at its root, each id
+          # a symlink into an absolute /nix/store source path. Nest a re-linked
+          # copy under share/agent-skills/skills so it can be merged into a
+          # buildEnv (e.g. the agentdev profile) without scattering skill dirs
+          # across the profile root. Point an agent at it with, for example:
           #   ln -s ~/.nix-profile/share/agent-skills/skills ~/.claude/skills
+          # Entries are re-linked relative (not a single symlink to `bundle`)
+          # because Stow refuses to manage absolute symlinks when it has to
+          # unfold this path to merge into an existing real target directory
+          # (e.g. ~/.claude/skills already holding Claude Code's own synced/
+          # and .trash/ state).
           default = pkgs.runCommand "adaliszk-agent-skills-env" { } ''
-            mkdir -p "$out/share/agent-skills"
-            ln -s ${bundle} "$out/share/agent-skills/skills"
+            mkdir -p "$out/share/agent-skills/skills"
+            for entry in ${bundle}/*; do
+              name="$(basename "$entry")"
+              target="$(readlink -f "$entry")"
+              ln -sr "$target" "$out/share/agent-skills/skills/$name"
+            done
           '';
           inherit bundle;
         }
