@@ -4,6 +4,9 @@
 $env.path ++= ["~/.nix-profile/bin"]
 $env.path ++= ["/nix/var/nix/profiles/default/bin"]
 
+# Local Scripts
+$env.path ++= ["~/.local/bin"]
+
 # Jetbrains Toolbox
 $env.path ++= ["~/.local/share/JetBrains/Toolbox/scripts"]
 
