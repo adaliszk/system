@@ -16,5 +16,7 @@ pkgs.buildEnv {
     wiremix
     bluetui
     wl-clipboard
+    grim
+    slurp
   ];
 }

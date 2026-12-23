@@ -640,7 +640,7 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
-    Mod+Shift+S { screenshot; }
+    Mod+Shift+S { spawn-sh "grim -g \"$(slurp)\" - | wl-copy"; }
 
     // When starting a window screencast, you can pick a special
     // "niri Dynamic Cast Target" stream. Then, use the following binds

@@ -7,6 +7,7 @@
  *   .volume, .mic, .speaker  - volume widgets + custom classes (end)
  *   .network                 - label widget custom class (end)
  *   .bluetooth               - bluetooth widget (end)
+ *   .warp                    - label widget custom class (end)
  *   .sys_info, .sysinfo .item - sys_info widget + its per-item class (end)
  *   .tray                    - tray widget (end)
  *   .widget                  - generic class on every widget container
@@ -87,7 +88,11 @@ button {
 }
 
 .network {
-    
+
+}
+
+.warp {
+    font-size: 20px;
 }
 
 .sysinfo .item {

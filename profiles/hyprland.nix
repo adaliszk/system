@@ -15,6 +15,7 @@ pkgs.buildEnv {
     hyprcursor
     slurp
     grim
+    wl-clipboard
     ironbar
     foot
     wiremix
