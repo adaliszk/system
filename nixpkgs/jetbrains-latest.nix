@@ -16,6 +16,15 @@ let
       passthru = (old.passthru or { }) // {
         inherit buildNumber;
       };
+      # Appends to the bundled vmoptions file the builder already located in
+      # $vmopts_file; native Wayland, and drop the IDE's own window buttons.
+      postPatch = old.postPatch + ''
+        printf '%s\n' \
+          -Dawt.toolkit.name=WLToolkit \
+          -Dsun.awt.wl.WindowDecorationStyle=server \
+          -Dide.linux.hide.native.title=false \
+          -Xmx4096m >> $vmopts_file
+      '';
     });
 in
 {
