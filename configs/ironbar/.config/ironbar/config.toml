@@ -9,18 +9,18 @@ start = [
 
 center = [
     { type = "label", class = "battery", label = "{{poll:30000:ironbar-battery}}" },
-    { type = "clock", format = " %y.%m.%d  %H:%M" },
+    { type = "clock", format = "\U000F00ED <span font_family='sans'>%y.%m.%d</span> \U000F0150 <span font_family='sans'>%H:%M</span>" },
     { type = "tray" },
 ]
 
 end = [
-    { type = "volume", show_sinks = false, class = "mic", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true },
-    { type = "volume", show_sources = false, class = "speaker", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true },
+    { type = "volume", show_sinks = false, class = "mic", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true, icons = { mic_volume = "\U000F036C", mic_muted = "\U000F036D" } },
+    { type = "volume", show_sources = false, class = "speaker", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true, icons = { volume = "\U000F057E", muted = "\U000F0581" }, profiles = { medium = { when = 66.66, icons = { volume = "\U000F0580" } }, low = { when = 33.33, icons = { volume = "\U000F057F" } } } },
     { type = "label", class = "network", label = "{{poll:10000:ironbar-network}}", on_click_left = "foot -e nmtui" },
-    { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = "", format.enabled = "", format.connected = " {device_alias}" },
+    { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = "\U000F00B2", format.enabled = "\U000F00AF", format.connected = "\U000F00B1 {device_alias}" },
     { type = "label", class = "warp", label = "{{poll:5000:ironbar-warp}}", on_click_left = "ironbar-warp-toggle" },
     { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = [
-        "<span letter_spacing='1500'></span> {cpu_frequency}<span background='#2a2d38'> GHz</span>",
-        "<span letter_spacing='1500'></span> {memory_used: <3.2}<span background='#2a2d38'> GiB</span>",
+        "<span letter_spacing='1500'>\U000F0EE0</span> <span font_family='sans'>{cpu_frequency}</span><span foreground='#808080'>&#8201;GHz</span>",
+        "<span letter_spacing='1500'>\U000F061A</span> <span font_family='sans'>{memory_used:.2}</span><span foreground='#808080'>&#8201;GiB</span>",
     ] },
 ]
