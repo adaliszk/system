@@ -4,7 +4,7 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({ output = "",  mode = "preferred", position = "0x0",  scale = "auto" })
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto-right", scale = "auto" })
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto-right", scale = "1.2" })
 -- ^ Docked Monitors always on the LEFT of the Laptop screen.
 
 -------------------
@@ -142,13 +142,13 @@ hl.config({
   general = {
     gaps_in = 4,
     gaps_out = 12,
-    -- Disabled: focus is now conveyed by dimming non-focused windows
-    -- (inactive_opacity below), so a same-color border added nothing.
-    border_size = 0,
+    -- Focus is conveyed by dimming non-focused windows (inactive_opacity
+    -- below); the border only outlines windows in black, matching ironbar.
+    border_size = 1,
 
     col = {
-      active_border = "rgba(595959aa)",
-      inactive_border = "rgba(595959aa)",
+      active_border = "rgba(000000ff)",
+      inactive_border = "rgba(000000ff)",
     },
 
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -161,15 +161,15 @@ hl.config({
   },
 
   decoration = {
-    rounding = 2,
+    rounding = 4,
     rounding_power = 2,
 
     -- Change transparency of focused and unfocused windows
     active_opacity = 1.0,
-    inactive_opacity = 0.65,
+    inactive_opacity = 0.85,
 
     shadow = {
-      enabled = true,
+      enabled = false,
       range = 4,
       render_power = 3,
       color = 0xee1a1a1a,
