@@ -51,6 +51,7 @@
             (import ./nixpkgs/llama-turboquant-cuda.nix)
             (import ./nixpkgs/codegraph.nix)
             (import ./nixpkgs/dotprompt-cli.nix)
+            (import ./nixpkgs/jetbrains-latest.nix)
           ];
         };
         importNix =
