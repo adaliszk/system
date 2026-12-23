@@ -5,7 +5,7 @@
 }:
 
 let
-  phpstorm = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs "phpstorm" [
+  phpstorm = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs pkgs.phpstorm [
     "net.codestats.plugin.atom.intellij"
     "com.chylex.intellij.inspectionlens"
     "com.clutcher.comments_highlighter"

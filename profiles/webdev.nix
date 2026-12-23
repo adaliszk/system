@@ -5,7 +5,7 @@
 }:
 
 let
-  webstorm = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs "webstorm" [
+  webstorm = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs pkgs.webstorm [
     "net.codestats.plugin.atom.intellij"
     "com.chylex.intellij.inspectionlens"
     "com.clutcher.comments_highlighter"

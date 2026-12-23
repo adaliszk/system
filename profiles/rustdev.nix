@@ -5,7 +5,7 @@
 }:
 
 let
-  rustrover = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs "rustrover" [
+  rustrover = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs pkgs.rust-rover [
     "net.codestats.plugin.atom.intellij"
     "com.chylex.intellij.inspectionlens"
     "com.clutcher.comments_highlighter"

@@ -5,7 +5,7 @@
 }:
 
 let
-  dataspell = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs "dataspell" [
+  dataspell = jetbrainsPlugins.lib.buildIdeWithPlugins pkgs pkgs.dataspell [
     "net.codestats.plugin.atom.intellij"
     "com.chylex.intellij.inspectionlens"
     "com.clutcher.comments_highlighter"
