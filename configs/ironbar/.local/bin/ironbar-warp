@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+case $(warp-cli status 2>/dev/null) in
+  *': Connected'*) printf '' ;;
+  *': Connecting'* | *': Disconnecting'*) printf '󰘿' ;;
+  *) printf '󰅤' ;;
+esac

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+for iface in /sys/class/net/*/; do
+  name=$(basename "$iface")
+  [ "$name" = "lo" ] && continue
+  state=$(cat "${iface}operstate" 2>/dev/null)
+  [ "$state" = "up" ] || continue
+  if [ -d "${iface}wireless" ]; then
+    printf ''
+  else
+    printf ''
+  fi
+  exit
+done
+printf ''

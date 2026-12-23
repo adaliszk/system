@@ -11,7 +11,6 @@ pkgs.buildEnv {
     stasis
     sunsetr
     hyprlock
-    ironbar
     foot
     wiremix
     bluetui

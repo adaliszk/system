@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+for dir in /sys/class/power_supply/BAT*/; do
+  [ -d "$dir" ] || continue
+  capacity=$(cat "${dir}capacity" 2>/dev/null)
+  status=$(cat "${dir}status" 2>/dev/null)
+  icon=""
+  [ "$capacity" -ge 15 ] && icon=""
+  [ "$capacity" -ge 30 ] && icon=""
+  [ "$capacity" -ge 55 ] && icon=""
+  [ "$capacity" -ge 80 ] && icon=""
+  [ "$status" = "Charging" ] && icon=""
+  printf '%s %s%%' "$icon" "$capacity"
+  exit
+done

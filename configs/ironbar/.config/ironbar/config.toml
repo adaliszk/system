@@ -8,7 +8,7 @@ start = [
 ]
 
 center = [
-    { type = "label", class = "battery", label = "{{poll:30000:for d in /sys/class/power_supply/BAT*/; do [ -d $d ] || continue; cap=$(cat ${d}capacity 2>/dev/null); st=$(cat ${d}status 2>/dev/null); icon=\"\"; [ $cap -ge 15 ] && icon=\"\"; [ $cap -ge 30 ] && icon=\"\"; [ $cap -ge 55 ] && icon=\"\"; [ $cap -ge 80 ] && icon=\"\"; [ \"$st\" = Charging ] && icon=\"\"; printf '%s %s%%' $icon $cap; exit; done}}" },
+    { type = "label", class = "battery", label = "{{poll:30000:ironbar-battery}}" },
     { type = "clock", format = " %y.%m.%d  %H:%M" },
     { type = "tray" },
 ]
@@ -16,9 +16,9 @@ center = [
 end = [
     { type = "volume", show_sinks = false, class = "mic", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true },
     { type = "volume", show_sources = false, class = "speaker", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true },
-    { type = "label", class = "network", label = "{{poll:10000:for i in /sys/class/net/*/; do n=$(basename $i); [ $n = lo ] && continue; s=$(cat $i/operstate 2>/dev/null); [ $s = up ] || continue; if [ -d $i/wireless ]; then printf '%s' ''; else printf '%s' ''; fi; exit; done; printf '%s' ''}}", on_click_left = "foot -e iwctl" },
+    { type = "label", class = "network", label = "{{poll:10000:ironbar-network}}", on_click_left = "foot -e nmtui" },
     { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = "", format.enabled = "", format.connected = " {device_alias}" },
-    { type = "label", class = "warp", label = "{{poll:5000:case $(warp-cli status 2>/dev/null) in *': Connected'*) printf '%s' '';; *': Connecting'*|*': Disconnecting'*) printf '%s' '󰘿';; *) printf '%s' '󰅤';; esac}}", on_click_left = "warp-cli status 2>/dev/null | grep -q ': Connected' && warp-cli disconnect || warp-cli connect" },
+    { type = "label", class = "warp", label = "{{poll:5000:ironbar-warp}}", on_click_left = "ironbar-warp-toggle" },
     { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = [
         "<span letter_spacing='1500'></span> {cpu_frequency}<span background='#2a2d38'> GHz</span>",
         "<span letter_spacing='1500'></span> {memory_used: <3.2}<span background='#2a2d38'> GiB</span>",

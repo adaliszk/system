@@ -16,7 +16,6 @@ pkgs.buildEnv {
     slurp
     grim
     wl-clipboard
-    ironbar
     foot
     wiremix
     bluetui
