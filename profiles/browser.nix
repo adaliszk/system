@@ -41,6 +41,7 @@ let
       defaultPref("sidebar.visibility", "expand-on-hover");
       defaultPref("sidebar.main.tools", "bookmarks");
       defaultPref("browser.download.alwaysOpenPanel", true);
+      defaultPref("browser.tabs.inTitlebar", 0); // No CSD window buttons
       defaultPref("layers.acceleration.force-enabled", true);
       defaultPref("gfx.webrender.all", true);
       defaultPref("gfx.canvas.accelerated.force-enabled", true);
