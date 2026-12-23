@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
+# md-battery_outline, md-battery_10 .. md-battery_90, md-battery
+icons=($'\U000F008E' $'\U000F007A' $'\U000F007B' $'\U000F007C' $'\U000F007D' $'\U000F007E' $'\U000F007F' $'\U000F0080' $'\U000F0081' $'\U000F0082' $'\U000F0079')
 for dir in /sys/class/power_supply/BAT*/; do
   [ -d "$dir" ] || continue
   capacity=$(cat "${dir}capacity" 2>/dev/null)
   status=$(cat "${dir}status" 2>/dev/null)
-  icon=""
-  [ "$capacity" -ge 15 ] && icon=""
-  [ "$capacity" -ge 30 ] && icon=""
-  [ "$capacity" -ge 55 ] && icon=""
-  [ "$capacity" -ge 80 ] && icon=""
-  [ "$status" = "Charging" ] && icon=""
-  printf '%s %s%%' "$icon" "$capacity"
+  icon=${icons[$(((capacity + 5) / 10))]}
+  [ "$status" = "Charging" ] && icon=$'\U000F0084'
+  printf '%s <span font_family="sans">%s%%</span>' "$icon" "$capacity"
   exit
 done

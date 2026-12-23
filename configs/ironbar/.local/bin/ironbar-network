@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 for iface in /sys/class/net/*/; do
-  name=$(basename "$iface")
-  [ "$name" = "lo" ] && continue
+  [ -e "${iface}device" ] || continue
   state=$(cat "${iface}operstate" 2>/dev/null)
   [ "$state" = "up" ] || continue
   if [ -d "${iface}wireless" ]; then
-    printf ''
+    printf '\U000F05A9'
   else
-    printf ''
+    printf '\U000F0200'
   fi
   exit
 done
-printf ''
+printf '\U000F05AA'
