@@ -88,10 +88,6 @@ button {
     margin-right: 12px;
 }
 
-.network {
-
-}
-
 .sysinfo .item {
     margin-right: 12px;
 }
@@ -103,10 +99,6 @@ button {
 
 #bar #end > * + * {
     margin-left: 3px;
-}
-
-#bar #end > *:last-child {
-    margin-left: 24px;
 }
 
 #bar #start > * > .focused {

@@ -4,10 +4,22 @@ for iface in /sys/class/net/*/; do
   state=$(cat "${iface}operstate" 2>/dev/null)
   [ "$state" = "up" ] || continue
   if [ -d "${iface}wireless" ]; then
-    printf '\U000F05A9'
+    name=$(basename "$iface")
+    rssi=$(iwctl station "$name" show 2>/dev/null | awk '$1=="RSSI"{print $2}')
+    if [ -z "$rssi" ]; then
+      printf '\U000F092F'
+    elif [ "$rssi" -ge -50 ]; then
+      printf '\U000F0928'
+    elif [ "$rssi" -ge -60 ]; then
+      printf '\U000F0925'
+    elif [ "$rssi" -ge -70 ]; then
+      printf '\U000F0922'
+    else
+      printf '\U000F091F'
+    fi
   else
     printf '\U000F0200'
   fi
   exit
 done
-printf '\U000F05AA'
+printf '\U000F092D'
