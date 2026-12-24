@@ -1,7 +1,7 @@
 ---
 name: swe-gist
 description: >-
-  Explain code changes or options with short real-code or pseudo snippets, 
+  Explain code changes or options with short real-code or pseudo snippets,
   each headed by a 1st-line location comment.
 ---
 
@@ -15,7 +15,7 @@ description: >-
 
 - OPEN every snippet with a 1st-line comment giving its location: `path/to/file.ext:LINE`.
 - USE the file's own comment syntax for the location line (`//`, `#`, `--`, `;`).
-- FENCE with the real language tag (```rs, ```py, ```nix) even for pseudocode.
+- FENCE with the real language tag (`` ```rs ``, `` ```py ``, `` ```nix ``) even for pseudocode.
 - PREFER real code pulled from the file; FALL BACK to pseudocode only for code
   that does not exist yet.
 - MARK pseudocode explicitly with `pseudo` on the location line, e.g.
