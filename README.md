@@ -43,19 +43,10 @@ Systems:
 ## System Packages with GUI
 
 While it would be nice to have everything under Nix, there are some system-level workloads that
-is way more struggle than it needs to be. For these, it is better to install a few packages locally:
-
-```bash
-pacman -Syu greetd hyprland # or niri
-
-# Audio Systems
-pacman -Syu pipewire pipewire-pulse pipewire-audio wireplumber
-systemctl --user enable --now pipewire pipewire-pulse wireplumber
-
-# Screen Sharing
-pacman -Syu xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr rtkit
-systemctl --user enable --now xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr
-```
+is way more struggle than it needs to be. For these, it is better to install a few packages locally
+(`pacman`). Each profile that needs one declares it, along with its systemd service: `system-update`
+tells you about any package still missing, and enables the service once it's installed
+(`sudo` is used for system-scope services such as `greetd`, `udisks2`, `rtkit-daemon`).
 
 ## Customization
 
@@ -79,7 +70,7 @@ Profiles:
 - `adaliszk#phpdev`: php-based development editors, plugins, and tools
 - `adaliszk#minecraft`: modded Minecraft gaming and mod development tools
 - `adaliszk#creator`: content creation tools for YouTube and other socials
-- `adaliszk#photographer`: RAW photo processing and editing tools
+- `adaliszk#photographer`: RAW photo processing, editing, and SD card auto-ingest (needs `udisks2`, see above)
 - `adaliszk#agentdev`: wrap LLM-based development with fine-tune controls
 - `adaliszk#neovim`: customized neovim using Nix and Stow
 

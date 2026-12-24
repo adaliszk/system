@@ -24,12 +24,16 @@ let
       REPO="''${SYSTEM_REPO:-https://github.com/adaliszk/system}"
       ROOT="''${SYSTEM_DIR:-$HOME/.system}"
 
-      echo "> Checking $ROOT for $REPO state"
-      if [ -d "$ROOT/.git" ]; then
-        git -C "$ROOT" pull --ff-only 
-      else
+      repo.sync() {
+        if [ -d "$ROOT/.git" ]; then
+          git -C "$ROOT" pull --ff-only
+          return
+        fi
         git clone "$REPO" "$ROOT"
-      fi
+      }
+
+      echo "> Checking $ROOT for $REPO state"
+      repo.sync
 
       echo "> Extracting nix profile names"
       mapfile -t PROFILES < <(nix profile list --json | jq -r '.elements | keys[]')
@@ -38,6 +42,52 @@ let
       for NAME in "''${PROFILES[@]}"; do
         [ -d "$ROOT/configs/$NAME" ] || continue
         stow --no-folding --defer="." -d "$ROOT/configs" -t "$HOME" -R "$NAME"
+      done
+
+      SUDO_NOTIFIED=false
+      sudo.notify() {
+        [ "$SUDO_NOTIFIED" = false ] || return 0
+        echo "> Some services are system-scope and need root: you may be prompted for sudo"
+        SUDO_NOTIFIED=true
+      }
+      systemctl.cmd() {
+        local scope="$1" service="$2"
+        shift 2
+        local -a cmd=(systemctl)
+        if [ "$scope" = system ]; then
+          sudo.notify
+          cmd=(sudo "''${cmd[@]}")
+        else
+          cmd+=(--user)
+        fi
+        "''${cmd[@]}" "$@" "$service" 2>&1 | systemd-cat -t system-update
+      }
+      systemctl.check() {
+        local scope="$1" service="$2"
+        systemctl.cmd "$scope" "$service" is-enabled --quiet || return 1
+        systemctl.cmd "$scope" "$service" is-active --quiet || return 1
+      }
+      systemctl.enable() {
+        local scope="$1" service="$2" name="$3"
+        echo "> Enabling $service ($name)"
+        systemctl.cmd "$scope" "$service" enable --now || echo "! failed to enable $service"
+      }
+
+      echo "> Checking optional host requirements"
+      for NAME in "''${PROFILES[@]}"; do
+        REQUIRES=$(nix eval --json "$ROOT#$NAME" --apply 'p: p.requires or []' 2>/dev/null || echo '[]')
+        while IFS= read -r ITEM; do
+          PKG=$(echo "$ITEM" | jq -r '.package')
+          SERVICE=$(echo "$ITEM" | jq -r '.service // empty')
+          SCOPE=$(echo "$ITEM" | jq -r '.scope // empty')
+          if command -v pacman >/dev/null 2>&1 && ! pacman -Qi "$PKG" >/dev/null 2>&1; then
+            echo "! $NAME needs a host package: pacman -Syu $PKG"
+            continue
+          fi
+          [ -n "$SERVICE" ] || continue
+          systemctl.check "$SCOPE" "$SERVICE" && continue
+          systemctl.enable "$SCOPE" "$SERVICE" "$NAME"
+        done < <(echo "$REQUIRES" | jq -c '.[]')
       done
 
       echo "> Reload user services"

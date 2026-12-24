@@ -247,6 +247,7 @@ spawn-sh-at-startup "__EGL_VENDOR_LIBRARY_DIRS=$HOME/.nix-profile/share/glvnd/eg
 spawn-sh-at-startup "uwsm app -- stasis"
 spawn-sh-at-startup "uwsm app -- sunsetr"
 spawn-sh-at-startup "uwsm app -- lan-mouse daemon"
+spawn-sh-at-startup "uwsm app -- udiskie"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -349,6 +350,7 @@ binds {
     Mod+Q hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     Mod+R hotkey-overlay-title="Run an Application: kickoff" { spawn "kickoff"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Mod+Shift+R hotkey-overlay-title="Reload Ironbar" { spawn "ironbar" "reload"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
