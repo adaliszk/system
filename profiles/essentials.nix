@@ -38,6 +38,11 @@ let
       echo "> Extracting nix profile names"
       mapfile -t PROFILES < <(nix profile list --json | jq -r '.elements | keys[]')
 
+      echo "> Upgrade nix profiles"
+      for NAME in "''${PROFILES[@]}"; do
+        nix profile upgrade "$NAME" || echo "! failed to upgrade $NAME"
+      done
+
       echo "> Stow configurations"
       for NAME in "''${PROFILES[@]}"; do
         [ -d "$ROOT/configs/$NAME" ] || continue

@@ -81,7 +81,8 @@ home configurations:
 system-update
 ```
 
-This is also the command to be used for updating the system configs for updates.
+This is also the command to be used for updates: it pulls the repo, upgrades every installed
+profile, re-stows their configs, and checks the host requirements.
 
 ## Contributions
 
