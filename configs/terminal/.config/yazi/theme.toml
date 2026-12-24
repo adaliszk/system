@@ -1,0 +1,82 @@
+[app]
+overall = { bg = "#16161d" }
+
+[mgr]
+cwd = { fg = "#76A524" }
+border_style = { fg = "#415620" }
+
+[tabs]
+active = { bg = "#76A524", bold = true }
+inactive = { fg = "#76A524", bg = "gray" }
+
+[mode]
+normal_main = { fg = "#16161d", bg = "#76A524", bold = true }
+normal_alt = { fg = "#76A524", bg = "gray" }
+
+[status]
+sep_right = { open = "", close = "" }
+
+[which]
+border = { fg = "#76A524" }
+
+[confirm]
+border = { fg = "#76A524" }
+title = { fg = "#76A524" }
+
+[spot]
+border = { fg = "#76A524" }
+title = { fg = "#76A524" }
+tbl_col = { fg = "#76A524" }
+
+[pick]
+border = { fg = "#76A524" }
+
+[input]
+border = { fg = "#76A524" }
+
+[cmp]
+border = { fg = "#76A524" }
+
+[tasks]
+border = { fg = "#76A524" }
+
+[help]
+border = { fg = "#76A524" }
+
+# filetype has no prepend_rules, so this is the stock list with the folder colour swapped
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "yellow" },
+  { mime = "**/{audio,video}/*", fg = "magenta" },
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "red" },
+  { mime = "**/application/{pdf,doc,rtf}", fg = "cyan" },
+  { mime = "vfs/{absent,stale}", fg = "gray" },
+  { url = "*", is = "orphan", bg = "red" },
+  { url = "*", is = "exec", fg = "green" },
+  { url = "*", is = "dummy", bg = "red" },
+  { url = "*/", is = "dummy", bg = "red" },
+  { url = "*/", fg = "#76A524" },
+]
+
+[icon]
+# stock named-folder icons with the blues swapped
+dirs = [
+  { name = ".config", text = "\uE5FC", fg = "#ff9800" },
+  { name = ".git", text = "\uE5FB", fg = "#76A524" },
+  { name = ".github", text = "\uE5FD", fg = "#76A524" },
+  { name = ".npm", text = "\uE5FA", fg = "#76A524" },
+  { name = "Desktop", text = "\uF108", fg = "#76A524" },
+  { name = "Development", text = "\uE70C", fg = "#76A524" },
+  { name = "Documents", text = "\uF401", fg = "#76A524" },
+  { name = "Downloads", text = "\uF498", fg = "#76A524" },
+  { name = "Library", text = "\uEB9C", fg = "#76A524" },
+  { name = "Movies", text = "\uF447", fg = "#76A524" },
+  { name = "Music", text = "\uF025", fg = "#76A524" },
+  { name = "Pictures", text = "\uE244", fg = "#76A524" },
+  { name = "Public", text = "\uF42B", fg = "#76A524" },
+  { name = "Videos", text = "\uF447", fg = "#76A524" },
+]
+prepend_conds = [
+  { if = "dir & hovered & !link & !sticky & !orphan & !dummy", text = "\uE5FE", fg = "#76A524" },
+  { if = "dir & !link & !sticky & !orphan & !dummy", text = "\uE5FF", fg = "#76A524" },
+]

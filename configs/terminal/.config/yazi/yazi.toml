@@ -31,3 +31,11 @@ group = "git"
 url = "*/"
 run = "git"
 group = "git"
+
+[[plugin.prepend_preloaders]]
+mime = "{audio,video,image}/*"
+run = "mediainfo"
+
+[[plugin.prepend_previewers]]
+mime = "{audio,video,image}/*"
+run = "mediainfo"

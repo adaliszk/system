@@ -17,5 +17,13 @@ pkgs.buildEnv {
     p7zip
     unar
     xdg-utils
+    mediainfo
+    ffmpeg
+    imagemagick
+    # under share/ so its loose LICENSE/README don't collide with other profiles
+    (linkFarm "yazi-plugins" {
+      "share/yazi/plugins/split-tabs.yazi" = yaziPlugins.split-tabs;
+      "share/yazi/plugins/mediainfo.yazi" = yaziPlugins.mediainfo;
+    })
   ];
 }

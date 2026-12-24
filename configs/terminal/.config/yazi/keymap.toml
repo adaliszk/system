@@ -7,3 +7,94 @@ desc = "Open shell here"
 on = ["g", "c"]
 run = "cd ~/.system"
 desc = "Go to system config"
+
+[[mgr.prepend_keymap]]
+on = ["w"]
+run = "plugin split-tabs spl_toggle"
+desc = "Split-tabs: toggle split tabs mode"
+
+[[mgr.prepend_keymap]]
+on = ["<Tab>"]
+run = "plugin split-tabs spl_switch_tab"
+desc = "Split-tabs: switch to the other pane"
+
+[[mgr.prepend_keymap]]
+on = ["c"]
+run = ["escape --visual", "plugin split-tabs spl_copy"]
+desc = "Split-tabs: copy to the other pane"
+
+[[mgr.prepend_keymap]]
+on = ["m"]
+run = ["escape --visual", "plugin split-tabs spl_move"]
+desc = "Split-tabs: move to the other pane"
+
+[[mgr.prepend_keymap]]
+on = ["i"]
+run = ["plugin split-tabs spl_preview", "app:resize"]
+desc = "Split-tabs: toggle preview pane"
+
+[[mgr.prepend_keymap]]
+on = ["u"]
+run = "tasks:show"
+desc = "Show task manager"
+
+# stock c/m chords, moved to C/M since plain c/m are copy/move
+[[mgr.prepend_keymap]]
+on = ["C", "c"]
+run = "copy path"
+desc = "Copy file path"
+
+[[mgr.prepend_keymap]]
+on = ["C", "C"]
+run = "copy url"
+desc = "Copy file URL"
+
+[[mgr.prepend_keymap]]
+on = ["C", "d"]
+run = "copy dirpath"
+desc = "Copy directory path"
+
+[[mgr.prepend_keymap]]
+on = ["C", "D"]
+run = "copy dirurl"
+desc = "Copy directory URL"
+
+[[mgr.prepend_keymap]]
+on = ["C", "f"]
+run = "copy filename"
+desc = "Copy filename"
+
+[[mgr.prepend_keymap]]
+on = ["C", "n"]
+run = "copy name_without_ext"
+desc = "Copy filename without extension"
+
+[[mgr.prepend_keymap]]
+on = ["M", "s"]
+run = "linemode size"
+desc = "Linemode: size"
+
+[[mgr.prepend_keymap]]
+on = ["M", "p"]
+run = "linemode permissions"
+desc = "Linemode: permissions"
+
+[[mgr.prepend_keymap]]
+on = ["M", "b"]
+run = "linemode btime"
+desc = "Linemode: btime"
+
+[[mgr.prepend_keymap]]
+on = ["M", "m"]
+run = "linemode mtime"
+desc = "Linemode: mtime"
+
+[[mgr.prepend_keymap]]
+on = ["M", "o"]
+run = "linemode owner"
+desc = "Linemode: owner"
+
+[[mgr.prepend_keymap]]
+on = ["M", "n"]
+run = "linemode none"
+desc = "Linemode: none"
