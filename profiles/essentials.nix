@@ -54,6 +54,8 @@ pkgs.buildEnv {
     systemSwitch
     systemUpdate
     proto
+    direnv
+    nix-direnv
     git
     git-lfs
     gh
