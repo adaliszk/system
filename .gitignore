@@ -3,9 +3,11 @@
 .vscode
 **/.DS_Store
 **/*.iml
+/.claude/
 
 # Artifacts
 **/build
 **/result
+**/.direnv
 **/temp
 **/*.txt
