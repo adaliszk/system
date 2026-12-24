@@ -5,6 +5,7 @@ let
   zenFox = wrapFirefox firefox-esr-unwrapped {
     extraPolicies = {
       DisableTelemetry = true;
+      PasswordManagerEnabled = false;
       ExtensionSettings = {
         "uBlock0@raymondhill.net" = {
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
@@ -30,12 +31,17 @@ let
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/passff/latest.xpi";
           installation_mode = "force_installed";
         };
+        "knockoff@knockoff.shopping" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/knockoff-amazon-brand-filter/latest.xpi";
+          installation_mode = "force_installed";
+        };
       };
     };
     extraPrefs = ''
       defaultPref("browser.startup.page", 3); // Restore Session
       lockPref("browser.startup.homepage", "about:blank");
       lockPref("extensions.activeThemeID", "{78a5c5f7-7289-43c2-b420-3197d7a7557c}");
+      lockPref("signon.rememberSignons", false);
       defaultPref("sidebar.revamp", true);
       defaultPref("sidebar.verticalTabs", true);
       defaultPref("sidebar.visibility", "expand-on-hover");
