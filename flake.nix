@@ -52,6 +52,7 @@
             (import ./nixpkgs/codegraph.nix)
             (import ./nixpkgs/dotprompt-cli.nix)
             (import ./nixpkgs/jetbrains-latest.nix)
+            (import ./nixpkgs/forgejo-cli.nix)
           ];
         };
         importNix =
