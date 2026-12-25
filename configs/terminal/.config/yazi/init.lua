@@ -38,8 +38,7 @@ Tab.redraw = function(self)
 	return tab_redraw(self)
 end
 
-ya.emit("plugin", { "split-tabs", "spl_activate" })
-ya.emit("plugin", { "patches" }) -- runs after, so it wins over spl_activate's own patches
+ya.emit("plugin", { "patches" })
 
 Root.layout = function(self)
 	self._chunks = ui.Layout()

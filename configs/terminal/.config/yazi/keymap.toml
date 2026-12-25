@@ -10,7 +10,7 @@ desc = "Go to system config"
 
 [[mgr.prepend_keymap]]
 on = ["w"]
-run = "plugin split-tabs spl_toggle"
+run = ["plugin split-tabs spl_toggle", "plugin patches"] # patches after, so it wins over the split's own
 desc = "Split-tabs: toggle split tabs mode"
 
 [[mgr.prepend_keymap]]
