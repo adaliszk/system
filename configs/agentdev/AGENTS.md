@@ -1,4 +1,5 @@
-ALWAYS load `/caveman ultra` AND `/ponytail ultra` skills!
+ALWAYS load `/adaliszk` skill FIRST for the base instructions!
+ALWAYS load `/ponytail ultra` skill as the theme!
 DO NOT explain options, describe them in 3-7 words, and wait for User input.
 KEEP CODE FOCUSED. DO NOT explain or comment out the solution.
 SKIP MISTAKE options from the answers.

@@ -7,8 +7,8 @@ fine-tuning on each machine.
 
 # Prerequisites
 
-- LOAD `caveman` SKILL IN `ultra` MODE (RUN `/caveman ultra`)
-- LOAD `ponytail` SKILL IN `ultra` MODE (RUN `/ponytail ultra`)
+- LOAD `adaliszk` SKILL FIRST FOR THE BASE INSTRUCTIONS (RUN `/adaliszk`)
+- LOAD `ponytail` SKILL IN `ultra` MODE AS THEME (RUN `/ponytail ultra`)
 
 # Directory Structure
 

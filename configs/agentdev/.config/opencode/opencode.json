@@ -10,48 +10,16 @@
                 "baseURL": "http://localhost:11434/v1"
             },
             "models": {
-                "gemma-4-12B-unsloth-it-qat:Q8_0": {
-                    "name": "Gemma-4/9B MTP [Chat/HIGH]",
+                "gemma-4-12B-unsloth-it:Q8_0": {
+                    "name": "Gemma-4/12B [Chat/HIGH]",
                     "limit": { "context": 65536, "output": 16384 }
                 },
-                "gemma-4-12B-unsloth-it-qat:Q4_0": {
-                    "name": "Gemma-4/9B MTP [Chat/LOW]",
+                "gemma-4-12B-unsloth-it:Q4_0": {
+                    "name": "Gemma-4/12B [Chat/LOW]",
                     "limit": { "context": 65536, "output": 16384 }
                 },
-                "ornith-1.0-9B-deepreinforce-mtp:Q8_0": {
-                    "name": "Ornith-1.0/9B [Agent/HIGH]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "ornith-1.0-9B-deepreinforce-mtp:Q6_K": {
-                    "name": "Ornith-1.0/9B [Agent/MEDIUM]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "ornith-1.0-9B-deepreinforce-mtp:Q4_K_M": {
-                    "name": "Ornith-1.0/9B [Agent/LOW]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "gemma-4-12B-yuxinlu1-fable-v2:Q8_0": {
-                    "name": "Gemma-4/12B Fable [Agent/HIGH]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "gemma-4-12B-yuxinlu1-fable-v2:Q6_K": {
-                    "name": "Gemma-4/12B Fable [Agent/MEDIUM]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "gemma-4-12B-yuxinlu1-fable-v2:Q3_K_M": {
-                    "name": "Gemma-4/12B Fable [Agent/LOW]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "qwen-3.6-14B-A3B-tvall43-fable:Q8_0": {
-                    "name": "Qwen-3.6/14B/3B Fable [Agent/HIGH]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "qwen-3.6-14B-A3B-tvall43-fable:Q6_K": {
-                    "name": "Qwen-3.6/14B/3B Fable [Agent/MEDIUM]",
-                    "limit": { "context": 2621440, "output": 65536 }
-                },
-                "qwen-3.6-14B-A3B-tvall43-fable:Q4_K_M": {
-                    "name": "Qwen-3.6/14B/3B Fable [Agent/LOW]",
+                "qwen-4-35B-A3B-bartowski:IQ2_XS": {
+                    "name": "Qwen-4/35B/3B [Agent/LOW]",
                     "limit": { "context": 2621440, "output": 65536 }
                 }
             }

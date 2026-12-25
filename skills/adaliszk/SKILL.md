@@ -44,6 +44,7 @@ description: Core instructions for every session — user context, reply style, 
 
 ## Activity: Coding
 
+- FORMAT anything code-related with the `swe-gist` skill.
 - KEEP focus on TASK. Minimum code; no speculative features or abstractions.
 - RAISE simpler approaches; justify added complexity.
 - CHANGE only required lines; match existing style.

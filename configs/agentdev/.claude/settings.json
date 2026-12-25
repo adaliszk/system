@@ -1,16 +1,17 @@
 {
-    "theme": "auto",
-    "hooks": {
-        "SessionStart": [
-            {
-                "matcher": "startup|resume|clear",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"ALWAYS operate in caveman + ponytail ultra for this session: invoke the /caveman ultra and /ponytail ultra skills before responding.\"}}'"
-                    }
-                ]
-            }
+  "model": "fable",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"ALWAYS invoke the /adaliszk skill first for the base instructions, then operate in ponytail ultra as the theme for this session: invoke the /ponytail ultra skill before responding.\"}}'"
+          }
         ]
-    }
+      }
+    ]
+  },
+  "theme": "auto"
 }
