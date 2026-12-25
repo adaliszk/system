@@ -45,8 +45,11 @@ let
 
       echo "> Stow configurations"
       for NAME in "''${PROFILES[@]}"; do
-        [ -d "$ROOT/configs/$NAME" ] || continue
-        stow --no-folding --defer="." -d "$ROOT/configs" -t "$HOME" -R "$NAME"
+        mapfile -t INCLUDES < <(nix eval --json "$ROOT#$NAME" --apply 'p: p.includes or []' 2>/dev/null | jq -r '.[]')
+        for CONFIG in "$NAME" "''${INCLUDES[@]}"; do
+          [ -d "$ROOT/configs/$CONFIG" ] || continue
+          stow --no-folding --defer="." -d "$ROOT/configs" -t "$HOME" -R "$CONFIG"
+        done
       done
 
       SUDO_NOTIFIED=false

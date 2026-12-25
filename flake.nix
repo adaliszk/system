@@ -8,6 +8,10 @@
       url = "github:numtide/system-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    systemGraphics = {
+      url = "github:soupglasses/nix-system-graphics";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     jetbrainsPlugins = {
       url = "github:theCapypara/nix-jetbrains-plugins";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,6 +31,7 @@
       self,
       nixpkgs,
       systemManager,
+      systemGraphics,
       flakeUtils,
       jetbrainsPlugins,
       agentTools,
@@ -56,6 +61,7 @@
               pkgs
               system
               systemManager
+              systemGraphics
               jetbrainsPlugins
               agentTools
               ;

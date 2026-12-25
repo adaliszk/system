@@ -242,12 +242,12 @@ layout {
 // See the binds section below for more spawn examples.
 
 spawn-sh-at-startup "systemctl --user start xdg-desktop-portal xdg-desktop-portal-wlr"
-spawn-sh-at-startup "uwsm app -- ironbar"
-spawn-sh-at-startup "__EGL_VENDOR_LIBRARY_DIRS=$HOME/.nix-profile/share/glvnd/egl_vendor.d uwsm app -- wpaperd"
-spawn-sh-at-startup "uwsm app -- stasis"
-spawn-sh-at-startup "uwsm app -- sunsetr"
-spawn-sh-at-startup "uwsm app -- lan-mouse daemon"
-spawn-sh-at-startup "uwsm app -- udiskie"
+spawn-sh-at-startup "ironbar"
+spawn-sh-at-startup "__EGL_VENDOR_LIBRARY_DIRS=$HOME/.nix-profile/share/glvnd/egl_vendor.d wpaperd"
+spawn-sh-at-startup "stasis"
+spawn-sh-at-startup "sunsetr"
+spawn-sh-at-startup "lan-mouse daemon"
+spawn-sh-at-startup "udiskie"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.

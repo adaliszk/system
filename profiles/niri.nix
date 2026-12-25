@@ -4,7 +4,7 @@ pkgs.buildEnv {
   name = "niri";
   paths = with pkgs; [
     lan-mouse
-    # niri
+    (import ./ironbar.nix { inherit pkgs; })
     mesa
     kickoff
     wpaperd
@@ -22,9 +22,10 @@ pkgs.buildEnv {
   ];
 } // {
   # host packages + services system-update checks/enables for (see README)
+  # shared configs/<name> that system-update stows along with this profile
+  includes = [ "ironbar" ];
   requires = [
     { package = "greetd"; service = "greetd"; scope = "system"; }
-    { package = "niri"; }
     { package = "pipewire"; service = "pipewire"; scope = "user"; }
     { package = "pipewire-pulse"; service = "pipewire-pulse"; scope = "user"; }
     { package = "pipewire-audio"; }

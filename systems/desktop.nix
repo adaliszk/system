@@ -1,6 +1,7 @@
 {
   pkgs,
   systemManager,
+  systemGraphics,
   system,
   ...
 }@args:
@@ -21,7 +22,9 @@ let
     ];
   };
   config = {
+    imports = [ systemGraphics.systemModules.default ];
     nixpkgs.hostPlatform = system;
+    system-graphics.enable = true;
     environment.systemPackages = with pkgs; [
       cloudflare-warp
     ];

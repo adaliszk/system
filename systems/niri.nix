@@ -10,12 +10,17 @@ let
     nixpkgs.hostPlatform = system;
     environment.systemPackages = with pkgs; [
       tuigreet
+      niri
     ];
+    # system-manager links no package user units; niri-session starts niri.service
+    environment.etc."systemd/user/niri.service".source = "${pkgs.niri}/share/systemd/user/niri.service";
+    environment.etc."systemd/user/niri-shutdown.target".source =
+      "${pkgs.niri}/share/systemd/user/niri-shutdown.target";
     environment.etc."greetd/config.toml".text = ''
       [terminal]
         vt = 1
       [default_session]
-        command = "${pkgs.tuigreet}/bin/tuigreet --remember --time --cmd 'uwsm start niri-session'"
+        command = "${pkgs.tuigreet}/bin/tuigreet --remember --time --cmd '${pkgs.niri}/bin/niri-session'"
         user = "greeter"
     '';
   };
