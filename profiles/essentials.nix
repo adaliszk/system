@@ -21,6 +21,7 @@ let
     ];
     text = ''
       set -euo pipefail
+      trap 'exit 130' INT
       REPO="''${SYSTEM_REPO:-https://github.com/adaliszk/system}"
       ROOT="''${SYSTEM_DIR:-$HOME/.system}"
 
