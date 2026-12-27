@@ -18,6 +18,6 @@ end = [
   { type = "volume", show_sources = false, class = "speaker", format = "{icon}", on_click_left = "foot -e wiremix", disable_popup = true, icons = { volume = "\U0000F028", muted = "\U0000EEE8" }, profiles = { medium = { when = 66.66, icons = { volume = "\U0000F027" } }, low = { when = 33.33, icons = { volume = "\U0000F026" } } } },
   { type = "label", class = "network", label = "{{poll:10000:/home/adaliszk/.local/bin/ironbar-network}}", on_click_left = "foot -e nmtui" },
   { type = "bluetooth", on_click_left = "foot -e bluetui", disable_popup = true, format.not_found = "", format.disabled = "\U000F00B2", format.enabled = "\U000F00AF", format.connected = "\U000F00B1 {device_alias}" },
-  { type = "label", class = "warp", label = "{{poll:5000:/home/adaliszk/.local/bin/ironbar-warp}}", on_click_left = "/home/adaliszk/.local/bin/ironbar-warp-toggle" },
+  { type = "label", class = "privacy", show_if = "test -x /home/adaliszk/.local/bin/ironbar-privacy", label = "{{poll:5000:/home/adaliszk/.local/bin/ironbar-privacy}}", on_click_left = "/home/adaliszk/.local/bin/ironbar-privacy-toggle" },
   { type = "sys_info", interval = { cpu = 3, memory = 5 }, format = ["<span letter_spacing='1500'>\U000F0EE0</span> <span font_family='sans'>{cpu_frequency}</span><span foreground='#808080'>&#8201;GHz</span>", "<span letter_spacing='1500'>\U000F035B</span> <span font_family='sans'>{memory_used:.2}</span><span foreground='#808080'>&#8201;GiB</span>"] },
 ]

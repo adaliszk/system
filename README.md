@@ -48,6 +48,9 @@ is way more struggle than it needs to be. For these, it is better to install a f
 tells you about any package still missing, and enables the service once it's installed
 (`sudo` is used for system-scope services such as `greetd`, `udisks2`, `rtkit-daemon`).
 
+A profile can also ship its own system-scope unit, as `privacy` does for its VPN daemons.
+It names the file in `requires` as `unit`, and `system-update` links it from the Nix store.
+
 Some profiles share a component, such as the `ironbar` status bar for `niri` and `hyprland`.
 These profiles compose it into their `paths` and name it in `includes`.
 `system-update` then stows the matching `configs/<name>` along with the profile.
@@ -69,6 +72,7 @@ Profiles:
 - `adaliszk#terminal`: terminal-based "desktop" environment using Nix and Stow
 - `adaliszk#browser`: web browser with its plugins and themes pre-installed
 - `adaliszk#messaging`: various messaging apps for keeping connections up
+- `adaliszk#privacy`: Cloudflare WARP and NordVPN clients with a shared `ironbar` toggle
 - `adaliszk#kubeadmin`: tools for managing Kubernetes clusters
 - `adaliszk#webdev`: web-based development editors, plugins, and tools
 - `adaliszk#phpdev`: php-based development editors, plugins, and tools

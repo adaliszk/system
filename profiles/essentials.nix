@@ -86,10 +86,19 @@ let
       for NAME in "''${PROFILES[@]}"; do
         REQUIRES=$(nix eval --json "$ROOT#$NAME" --apply 'p: p.requires or []' 2>/dev/null || echo '[]')
         while IFS= read -r ITEM; do
-          PKG=$(echo "$ITEM" | jq -r '.package')
+          PKG=$(echo "$ITEM" | jq -r '.package // empty')
+          UNIT=$(echo "$ITEM" | jq -r '.unit // empty')
           SERVICE=$(echo "$ITEM" | jq -r '.service // empty')
           SCOPE=$(echo "$ITEM" | jq -r '.scope // empty')
-          if command -v pacman >/dev/null 2>&1 && ! pacman -Qi "$PKG" >/dev/null 2>&1; then
+          if [ -n "$UNIT" ]; then
+            SOURCE=$(readlink -f "$HOME/.nix-profile/lib/systemd/system/$UNIT")
+            if [ "$(readlink -f "/etc/systemd/system/$UNIT")" != "$SOURCE" ]; then
+              echo "> Linking $UNIT ($NAME)"
+              systemctl.cmd system "$SOURCE" link --force || echo "! failed to link $UNIT"
+              systemctl.cmd system "$UNIT" try-restart || true
+            fi
+          fi
+          if [ -n "$PKG" ] && command -v pacman >/dev/null 2>&1 && ! pacman -Qi "$PKG" >/dev/null 2>&1; then
             echo "! $NAME needs a host package: pacman -Syu $PKG"
             continue
           fi

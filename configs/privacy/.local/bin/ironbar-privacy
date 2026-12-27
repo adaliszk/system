@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+case $(nordvpn status 2>/dev/null) in
+  *'Status: Connected'*) printf '\U000F0565' && exit ;;
+  *'Status: Connecting'*) printf '\U000F063F' && exit ;;
+esac
 case $(warp-cli status 2>/dev/null) in
   *': Connected'*) printf '\U000F0160' ;;
   *': Connecting'* | *': Disconnecting'*) printf '\U000F063F' ;;

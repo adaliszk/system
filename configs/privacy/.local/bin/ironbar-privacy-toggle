@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+if nordvpn status 2>/dev/null | grep -q 'Status: Connected'; then
+  nordvpn disconnect
+elif warp-cli status 2>/dev/null | grep -q ': Connected'; then
+  warp-cli disconnect
+  nordvpn connect
+else
+  warp-cli connect
+fi
