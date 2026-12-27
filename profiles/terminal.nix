@@ -15,7 +15,7 @@ pkgs.buildEnv {
     ffmpegthumbnailer
     poppler-utils
     p7zip
-    unar
+    unrar-free
     xdg-utils
     mediainfo
     ffmpeg
