@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    # shortcut: affine fails to build on newer nixpkgs, drop once upstream fixes it
+    nixpkgsAffine.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
     flakeUtils.url = "github:numtide/flake-utils";
     systemManager = {
       url = "github:numtide/system-manager";
@@ -30,6 +32,7 @@
     {
       self,
       nixpkgs,
+      nixpkgsAffine,
       systemManager,
       systemGraphics,
       flakeUtils,
@@ -53,6 +56,7 @@
             (import ./nixpkgs/dotprompt-cli.nix)
             (import ./nixpkgs/jetbrains-latest.nix)
             (import ./nixpkgs/forgejo-cli.nix)
+            (final: prev: { inherit (nixpkgsAffine.legacyPackages.${system}) affine; })
           ];
         };
         importNix =
