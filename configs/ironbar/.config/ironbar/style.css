@@ -101,6 +101,10 @@ button {
     margin-left: 3px;
 }
 
+#bar #end > .sysinfo {
+    margin-left: 12px;
+}
+
 #bar #start > * > .focused {
     margin-left: 12px;
 }
