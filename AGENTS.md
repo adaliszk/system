@@ -36,6 +36,10 @@ fine-tuning on each machine.
 - Run `git add` on new files before evaluating, flakes ignore untracked ones.
 - Keep symlinks relative, Stow refuses absolute ones.
 
+# Preferences
+
+- STOP adding needless comments; only expand context
+
 # Rules
 
 - Never create an Issue.
