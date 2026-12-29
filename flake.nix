@@ -22,6 +22,10 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    niriSessionManager = {
+      url = "github:MTeaHead/niri-session-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     skills = {
       url = "path:./skills";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -33,6 +37,7 @@
       self,
       nixpkgs,
       nixpkgsAffine,
+      niriSessionManager,
       systemManager,
       systemGraphics,
       flakeUtils,
@@ -57,6 +62,7 @@
             (import ./nixpkgs/jetbrains-latest.nix)
             (import ./nixpkgs/forgejo-cli.nix)
             (final: prev: { inherit (nixpkgsAffine.legacyPackages.${system}) affine; })
+            (final: prev: { inherit (niriSessionManager.packages.${system}) niri-session-manager; })
           ];
         };
         importNix =

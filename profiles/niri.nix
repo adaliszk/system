@@ -19,6 +19,7 @@ pkgs.buildEnv {
     wl-clipboard
     grim
     slurp
+    niri-session-manager
   ];
 } // {
   # host packages + services system-update checks/enables for (see README)

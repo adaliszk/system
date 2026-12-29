@@ -248,6 +248,7 @@ spawn-sh-at-startup "stasis"
 spawn-sh-at-startup "sunsetr"
 spawn-sh-at-startup "lan-mouse daemon"
 spawn-sh-at-startup "udiskie"
+spawn-sh-at-startup "niri-session-manager"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
