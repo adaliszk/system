@@ -23,6 +23,16 @@ let
         command = "${pkgs.tuigreet}/bin/tuigreet --remember --time --cmd '${pkgs.niri}/bin/niri-session'"
         user = "greeter"
     '';
+    environment.etc."systemd/system/greetd.service.d/tty.conf".text = ''
+      [Service]
+      Type=idle
+      StandardInput=tty
+      StandardOutput=tty
+      StandardError=journal
+      TTYReset=true
+      TTYVHangup=true
+      TTYVTDisallocate=true
+    '';
   };
 in
 {
