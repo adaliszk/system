@@ -82,14 +82,31 @@ let
         systemctl.cmd "$scope" "$service" enable --now || echo "! failed to enable $service"
       }
 
+      account.setup() {
+        local account="$1" name="$2"
+        local rules="$HOME/.nix-profile/share/polkit-1/rules.d/$account.rules"
+        echo "> Setting up $account account ($name)"
+        sudo.notify
+        sudo systemd-sysusers "$(readlink -f "$HOME/.nix-profile/lib/sysusers.d/$account.conf")" || return 1
+        if ! id -nG "$(id -un)" | grep -qw "$account"; then
+          sudo usermod -aG "$account" "$(id -un)" || return 1
+          echo "! log out and back in to use the $account group"
+        fi
+        [ ! -f "$rules" ] || sudo install -Dm644 "$rules" "/etc/polkit-1/rules.d/$account.rules"
+      }
+
       echo "> Checking optional host requirements"
       for NAME in "''${PROFILES[@]}"; do
         REQUIRES=$(nix eval --json "$ROOT#$NAME" --apply 'p: p.requires or []' 2>/dev/null || echo '[]')
         while IFS= read -r ITEM; do
           PKG=$(echo "$ITEM" | jq -r '.package // empty')
+          ACCOUNT=$(echo "$ITEM" | jq -r '.account // empty')
           UNIT=$(echo "$ITEM" | jq -r '.unit // empty')
           SERVICE=$(echo "$ITEM" | jq -r '.service // empty')
           SCOPE=$(echo "$ITEM" | jq -r '.scope // empty')
+          if [ -n "$ACCOUNT" ]; then
+            account.setup "$ACCOUNT" "$NAME" || echo "! failed to set up $ACCOUNT account"
+          fi
           if [ -n "$UNIT" ]; then
             SOURCE=$(readlink -f "$HOME/.nix-profile/lib/systemd/system/$UNIT")
             if [ "$(readlink -f "/etc/systemd/system/$UNIT")" != "$SOURCE" ]; then

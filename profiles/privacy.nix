@@ -51,6 +51,15 @@ let
     [Install]
     WantedBy=sockets.target
   '';
+  nordvpnSysusers = pkgs.writeTextDir "lib/sysusers.d/nordvpn.conf" ''
+    u nordvpn - "NordVPN daemon"
+  '';
+  nordvpnPolkit = pkgs.writeTextDir "share/polkit-1/rules.d/nordvpn.rules" ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.freedesktop.resolve1.set-dns-servers" && subject.isInGroup("nordvpn"))
+        return polkit.Result.YES;
+    });
+  '';
 in
 pkgs.buildEnv {
   name = "privacy";
@@ -59,10 +68,13 @@ pkgs.buildEnv {
     nordvpn
     nordvpnService
     nordvpnSocket
+    nordvpnSysusers
+    nordvpnPolkit
   ];
 } // {
   requires = [
     { unit = "warp-svc.service"; service = "warp-svc"; scope = "system"; }
+    { account = "nordvpn"; }
     { unit = "nordvpnd.socket"; service = "nordvpnd.socket"; scope = "system"; }
     { unit = "nordvpnd.service"; service = "nordvpnd"; scope = "system"; }
   ];
